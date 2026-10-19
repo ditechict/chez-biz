@@ -1,11 +1,11 @@
-import { useState } from "react";
 import { Headphones, PauseCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SpotifyEmbed } from "@/components/SpotifyEmbed";
 import { featuredTracks, spotifyArtistId } from "@/content/music";
+import { useAudio } from "@/contexts/AudioContext";
 
 export const MusicPlayer = () => {
-  const [currentTrack, setCurrentTrack] = useState(0);
+  const { index: currentTrack, select } = useAudio();
   const track = featuredTracks[currentTrack];
 
   return (
@@ -19,7 +19,8 @@ export const MusicPlayer = () => {
       </div>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
         <div className="min-w-0">
-          <SpotifyEmbed type="track" spotifyId={track.spotifyId} title={track.title} compact />
+          <h3 className="text-3xl">{track.title}</h3>
+          <Button className="mt-4 bg-brand text-brand-foreground hover:bg-brand-hover" onClick={() => select(currentTrack)}><Headphones />Listen</Button>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-brand transition-colors">{track.description}</p>
         </div>
         <div className="space-y-1 border-t border-border/50 pt-3 lg:border-l lg:border-t-0 lg:pl-5 lg:pt-0">
@@ -28,7 +29,7 @@ export const MusicPlayer = () => {
               key={item.spotifyId}
               variant="ghost"
               className={`h-auto w-full justify-start rounded-none border-l-2 px-3 py-3 text-left transition-colors hover:bg-brand/10 hover:text-brand focus-visible:bg-brand/10 focus-visible:text-brand active:bg-brand/15 active:text-brand ${index === currentTrack ? "border-brand bg-brand/10 text-brand" : "border-transparent text-muted-foreground"}`}
-              onClick={() => setCurrentTrack(index)}
+              onClick={() => select(index)}
               aria-pressed={index === currentTrack}
             >
               <span className="w-6 text-xs tabular-nums">{String(index + 1).padStart(2, "0")}</span>
