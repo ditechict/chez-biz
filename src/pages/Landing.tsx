@@ -9,8 +9,11 @@ import { HeroCarousel } from "@/components/HeroCarousel";
 import { SpotifyEmbed } from "@/components/SpotifyEmbed";
 import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { channelUrl, featuredVideos } from "@/content/videos";
+import { useAudio } from "@/contexts/AudioContext";
+import { Play } from "lucide-react";
 
 const Landing = () => {
+  const audio = useAudio();
   const { data: images = [] } = useGalleryImages();
   const hero = images[0];
   const preview = images.slice(1, 4);
@@ -28,7 +31,7 @@ const Landing = () => {
             <Link to="/press" className="hover:text-primary transition-colors">Press</Link>
             <Link to="/events" className="hover:text-primary transition-colors">Events</Link>
           </div>
-          <Link to="/app?tab=book">
+          <Link to="/press#booking">
             <Button variant="outline" size="sm" className="border-foreground/20 hover:bg-foreground hover:text-background">
               Book a show
             </Button>
@@ -104,7 +107,7 @@ const Landing = () => {
                   <span className="pt-1 text-xs tabular-nums text-muted-foreground transition-colors group-hover:text-brand group-focus-within:text-brand group-active:text-brand">{String(index + 1).padStart(2, "0")}</span>
                   <div><h4 className="text-2xl font-light transition-colors group-hover:text-brand group-focus-within:text-brand group-active:text-brand">{track.title}</h4><p className="mt-2 max-w-xl leading-relaxed text-muted-foreground transition-colors group-hover:text-brand group-focus-within:text-brand group-active:text-brand">{track.description}</p></div>
                 </div>
-                <SpotifyEmbed type="track" spotifyId={track.spotifyId} title={track.title} compact />
+                <Button variant="outline" onClick={() => audio.select(index)} className="border-brand/40 text-brand hover:bg-brand/10 hover:text-brand"><Play />Listen to {track.title}</Button>
               </motion.article>
             ))}
             <div className="border-t border-border/50 pt-8">
@@ -198,7 +201,7 @@ const Landing = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <Link to="/app?tab=book">
+            <Link to="/press#booking">
               <Button size="lg" className="gap-2 bg-brand text-brand-foreground hover:bg-brand-hover">
                 Book a show <ArrowRight className="w-4 h-4" />
               </Button>

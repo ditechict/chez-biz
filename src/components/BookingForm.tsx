@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
+import { useNavigate } from "react-router-dom";
 
 const eventTypes = [
   ["concert", "Concert"],
@@ -35,8 +36,12 @@ const schema = z.object({
 
 type Request = { id: string; event_date: string; city: string; event_type: string; status: string };
 
-export const BookingForm = () => {
+export const BookingForm = ({ publicInquiry = false }: { publicInquiry?: boolean }) => {
   const { user } = useAuth();
+  const navigate = useNavigate();
+  const [draft] = useState<Record<string, string>>(() => {
+    try { return JSON.parse(sessionStorage.getItem("booking-inquiry-draft") || "{}"); } catch { return {}; }
+  });
   const { toast } = useToast();
   const [sending, setSending] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -54,7 +59,6 @@ export const BookingForm = () => {
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!user) return;
     const form = e.currentTarget;
     const raw = Object.fromEntries(new FormData(form)) as Record<string, string>;
     const parsed = schema.safeParse(raw);
@@ -63,6 +67,11 @@ export const BookingForm = () => {
       return;
     }
     setErrors({});
+    if (!user) {
+      sessionStorage.setItem("booking-inquiry-draft", JSON.stringify(raw));
+      navigate(`/auth?redirect=${encodeURIComponent("/press#booking")}`);
+      return;
+    }
     setSending(true);
     const v = parsed.data;
     const { error } = await supabase.from("booking_requests").insert({
@@ -84,6 +93,7 @@ export const BookingForm = () => {
       return;
     }
     form.reset();
+    sessionStorage.removeItem("booking-inquiry-draft");
     toast({ title: "Booking request sent", description: "The team will reply by email." });
     load();
   };
@@ -91,21 +101,21 @@ export const BookingForm = () => {
   const field = (name: string, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div className="space-y-2">
       <Label htmlFor={name}>{label}</Label>
-      <Input id={name} name={name} {...props} aria-invalid={!!errors[name]} />
+      <Input id={name} name={name} {...props} defaultValue={draft[name] ?? props.defaultValue} aria-invalid={!!errors[name]} />
       {errors[name] && <p className="text-sm text-destructive">{errors[name]}</p>}
     </div>
   );
 
   return (
     <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-      <form onSubmit={submit} noValidate className="space-y-5 rounded-lg border border-border/50 bg-background/60 p-6 backdrop-blur">
+      <form onSubmit={submit} noValidate className="space-y-5">
         <div className="grid gap-5 sm:grid-cols-2">
           {field("name", "Your name", { autoComplete: "name" })}
           {field("email", "Email", { type: "email", autoComplete: "email", defaultValue: user?.email ?? "" })}
           {field("phone", "Phone (optional)", { type: "tel", autoComplete: "tel" })}
           <div className="space-y-2">
             <Label htmlFor="event_type">Type of event</Label>
-            <select id="event_type" name="event_type" defaultValue="concert" className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
+            <select id="event_type" name="event_type" defaultValue={draft.event_type ?? "concert"} className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm">
               {eventTypes.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
             </select>
           </div>
@@ -117,16 +127,18 @@ export const BookingForm = () => {
         </div>
         <div className="space-y-2">
           <Label htmlFor="message">Tell us about the event</Label>
-          <Textarea id="message" name="message" rows={4} maxLength={2000} />
+          <Textarea id="message" name="message" rows={4} maxLength={2000} defaultValue={draft.message ?? ""} />
         </div>
         <Button type="submit" disabled={sending} className="w-full bg-brand text-brand-foreground hover:bg-brand-hover sm:w-auto">
           {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <CalendarCheck className="h-4 w-4" />}
-          Send booking request
+          {user ? "Send booking request" : "Continue to send inquiry"}
         </Button>
+        {!user && publicInquiry && <p className="text-xs text-muted-foreground">Sign in to send your inquiry. Your event details will be kept for this session.</p>}
       </form>
 
       <aside className="space-y-4">
-        <h3 className="text-sm uppercase tracking-[0.24em] text-muted-foreground">Your requests</h3>
+        <h3 className="text-sm uppercase tracking-[0.24em] text-muted-foreground">{user ? "Your requests" : "Booking inquiries"}</h3>
+        {!user ? <p className="text-muted-foreground">Concerts, festivals, club nights and private events.</p> : <>
         {requests.length === 0 ? (
           <p className="text-muted-foreground">No requests yet.</p>
         ) : (
@@ -139,6 +151,7 @@ export const BookingForm = () => {
             ))}
           </ul>
         )}
+        </>}
       </aside>
     </div>
   );

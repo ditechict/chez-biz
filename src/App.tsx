@@ -6,6 +6,8 @@ import { BrowserRouter } from "react-router-dom";
 import { MotionConfig } from "framer-motion";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { PageTransitions } from "@/components/PageTransitions";
+import { AudioProvider } from "@/contexts/AudioContext";
+import { PersistentPlayer } from "@/components/PersistentPlayer";
 
 const queryClient = new QueryClient();
 
@@ -17,7 +19,10 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <MotionConfig reducedMotion="user">
-            <PageTransitions />
+            <AudioProvider>
+              <div className="pb-32 md:pb-24"><PageTransitions /></div>
+              <PersistentPlayer />
+            </AudioProvider>
           </MotionConfig>
         </BrowserRouter>
       </TooltipProvider>
