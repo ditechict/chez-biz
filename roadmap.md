@@ -1,13 +1,10 @@
 # Roadmap
 
-## Visual redesign
-- [x] Refine the Afro-luxury palette and typography across existing pages.
-- [x] Add restrained page transitions with reduced-motion support.
-- [x] Verify navigation, readability, and preview diagnostics (build clean; existing Spotify iframe warnings are external).
+## Persistent audio and promoter toolkit
+- [ ] Add a persistent, controllable bottom player using the official music source.
+- [ ] Refine the interactive press kit, asset downloads, and booking inquiry entry.
+- [ ] Verify playback controls, navigation persistence, downloads, and booking handoff on desktop/mobile.
 
-- [ ] Remove only the two selected hero arrow controls.
-- [ ] Expand the hero from three to five images using press-shot and studio-session only.
-- [ ] Make the gallery preview immediately below the hero smaller.
-- [ ] Refine Listen now to a duller true red.
-- [ ] Add red hover, focus, pressed, and selected states to homepage and listening-room music content.
-- [ ] Verify desktop/mobile rendering and current diagnostics.
+## Prior refinements
+- [x] Afro-luxury palette, local fonts, and page transitions.
+- [x] Five curated hero images, removed arrow controls, compact gallery, and dull-red music states.
