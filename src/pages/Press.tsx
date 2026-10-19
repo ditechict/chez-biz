@@ -48,7 +48,7 @@ const Press = () => {
     </header>
 
     <section className="relative flex min-h-[480px] items-end overflow-hidden px-6 pb-12 pt-24 md:min-h-[580px] md:px-12">
-      <img src="/press/press-shot.jpg" alt="Che.z Bizzie live performance" className="absolute inset-0 h-full w-full object-cover object-center" />
+      <img src="/press/studio-session.jpg" alt="Che.z Bizzie singing live" className="absolute inset-0 h-full w-full object-cover object-center" />
       <div className="absolute inset-0 bg-background/60" />
       <div className="relative max-w-3xl">
         <p className="mb-5 text-xs uppercase tracking-[0.2em] text-primary">Electronic press kit</p>
