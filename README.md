@@ -92,3 +92,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deployment
+
+GitHub Actions builds pull requests to `main` and deploys pushes to `main` to both Vercel and Cloudflare Pages. Configure the required repository secrets and provider projects as described in [`.github/deployment.md`](.github/deployment.md).
