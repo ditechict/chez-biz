@@ -23,6 +23,7 @@ export type Database = {
           user_id: string
           verified: boolean
         }
+        ComputedFields: never
         Insert: {
           ad_id: string
           created_at?: string
@@ -66,6 +67,7 @@ export type Database = {
           user_id: string
           venue: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: string | null
           city: string
@@ -112,6 +114,7 @@ export type Database = {
           share_points: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ad_points?: number
           created_at?: string
@@ -157,6 +160,7 @@ export type Database = {
           updated_at: string
           venue: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           country: string
@@ -195,6 +199,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alt_text: string
           caption?: string | null
@@ -229,6 +234,7 @@ export type Database = {
           track_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           created_at?: string
@@ -274,6 +280,7 @@ export type Database = {
           transaction_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -314,6 +321,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           asset_type?: string
           created_at?: string
@@ -345,6 +353,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -372,6 +381,7 @@ export type Database = {
           points_awarded: number
           status: string
         }
+        ComputedFields: never
         Insert: {
           activated_at?: string | null
           completed_at?: string | null
@@ -423,6 +433,7 @@ export type Database = {
           user_id: string
           valid: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -465,6 +476,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           auto_renew?: boolean
           cash_amount?: number
@@ -512,6 +524,7 @@ export type Database = {
           image_url: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           album?: string | null
           artist: string
@@ -541,6 +554,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -568,6 +582,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           cash_value: number
