@@ -64,7 +64,7 @@ export type Database = {
           name: string
           phone: string | null
           status: string
-          user_id: string
+          user_id: string | null
           venue: string | null
         }
         ComputedFields: never
@@ -81,7 +81,7 @@ export type Database = {
           name: string
           phone?: string | null
           status?: string
-          user_id: string
+          user_id?: string | null
           venue?: string | null
         }
         Update: {
@@ -97,7 +97,7 @@ export type Database = {
           name?: string
           phone?: string | null
           status?: string
-          user_id?: string
+          user_id?: string | null
           venue?: string | null
         }
         Relationships: []

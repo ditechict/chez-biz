@@ -4,7 +4,7 @@
 - [x] Add a persistent, controllable bottom player using the official music source.
 - [x] Refine the interactive press kit, asset downloads, and booking inquiry entry.
 - [x] Verify playback controls, navigation persistence, downloads, and booking handoff on desktop/mobile.
-- [ ] Allow promoters and venue managers to submit press-kit booking inquiries without login, then verify requests are stored.
+- [x] Allow promoters and venue managers to submit press-kit booking inquiries without login, then verify requests are stored.
 
 ## Prior refinements
 - [x] Afro-luxury palette, local fonts, and page transitions.

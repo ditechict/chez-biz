@@ -67,7 +67,7 @@ export const BookingForm = ({ publicInquiry = false }: { publicInquiry?: boolean
       return;
     }
     setErrors({});
-    if (!user) {
+    if (!user && !publicInquiry) {
       sessionStorage.setItem("booking-inquiry-draft", JSON.stringify(raw));
       navigate(`/auth?redirect=${encodeURIComponent("/press#booking")}`);
       return;
@@ -75,7 +75,7 @@ export const BookingForm = ({ publicInquiry = false }: { publicInquiry?: boolean
     setSending(true);
     const v = parsed.data;
     const { error } = await supabase.from("booking_requests").insert({
-      user_id: user.id,
+      user_id: user?.id ?? null,
       name: v.name,
       email: v.email,
       phone: v.phone || null,
@@ -94,8 +94,8 @@ export const BookingForm = ({ publicInquiry = false }: { publicInquiry?: boolean
     }
     form.reset();
     sessionStorage.removeItem("booking-inquiry-draft");
-    toast({ title: "Booking request sent", description: "The team will reply by email." });
-    load();
+    toast({ title: "Booking inquiry received", description: "Your event details have been recorded." });
+    if (user) void load();
   };
 
   const field = (name: string, label: string, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
@@ -131,9 +131,9 @@ export const BookingForm = ({ publicInquiry = false }: { publicInquiry?: boolean
         </div>
         <Button type="submit" disabled={sending} className="w-full bg-brand text-brand-foreground hover:bg-brand-hover sm:w-auto">
           {sending ? <Loader2 className="h-4 w-4 animate-spin" /> : <CalendarCheck className="h-4 w-4" />}
-          {user ? "Send booking request" : "Continue to send inquiry"}
+          {user ? "Send booking request" : publicInquiry ? "Send booking inquiry" : "Continue to send inquiry"}
         </Button>
-        {!user && publicInquiry && <p className="text-xs text-muted-foreground">Sign in to send your inquiry. Your event details will be kept for this session.</p>}
+        {!user && publicInquiry && <p className="text-xs text-muted-foreground">Share your event details and contact information so the team can follow up.</p>}
       </form>
 
       <aside className="space-y-4">
