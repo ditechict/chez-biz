@@ -1,6 +1,6 @@
 # Deployment setup
 
-The GitHub Actions workflow builds pull requests targeting `main` and deploys production to both Vercel and Cloudflare Pages after pushes to `main`.
+The GitHub Actions workflow builds pull requests targeting `main`, runs lint and build checks, and deploys production pushes and manual runs for `main` to both Vercel and Cloudflare Pages.
 
 ## GitHub repository secrets
 
@@ -26,4 +26,4 @@ Use the Supabase publishable key only; never put a service-role key in frontend 
 - If Vercel Git integration is enabled, disable its automatic production deployment to avoid duplicate deployments; GitHub Actions owns production deploys.
 - Set Supabase authentication's allowed redirect URLs for both production domains and any preview domains in use.
 
-Pull requests run the app build but do not deploy previews. Production builds fail early if the GitHub Supabase secrets are missing.
+Pull request builds run lint and production-app build checks but do not deploy previews or require repository secrets. Production builds and manual runs on `main` validate the required environment values before deployment.
